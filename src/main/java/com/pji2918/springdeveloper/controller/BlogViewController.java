@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequiredArgsConstructor
@@ -29,5 +30,19 @@ public class BlogViewController {
             return "error";
         }
         return "articleView";
+    }
+
+    @GetMapping("/new-article")
+    public String createArticle(Model model, @RequestParam(required = false) Long id) {
+        if (id == null) {
+            // 새로운 글 등록 요청
+            model.addAttribute("article", new ArticleViewResponse());
+        } else {
+            // 기존 글 수정 요청
+            ArticleViewResponse article = new ArticleViewResponse(blogService.findById(id));
+            model.addAttribute("article", article);
+        }
+
+        return "newArticle";
     }
 }

@@ -28,9 +28,12 @@ public class Article {
     private String content;
 
     @CreatedDate
-    @LastModifiedDate
     @ColumnDefault(value = "now()")
     private LocalDateTime createdAt;
+
+    @Setter
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
 
     @Builder
     public Article(String title, String content) {
